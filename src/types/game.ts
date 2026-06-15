@@ -7,6 +7,26 @@ export interface GameState {
   turn: number
   isGameOver: boolean
   logs: LogEntry[]
+  trait: TraitType | null
+}
+
+export type TraitType = 'hunter' | 'gatherer' | 'survivalist' | 'explorer'
+
+export interface TraitDefinition {
+  id: TraitType
+  name: string
+  icon: string
+  description: string
+  initialStats: {
+    health: number
+    hunger: number
+    thirst: number
+    wood: number
+    stone: number
+  }
+  actionModifiers: Partial<Record<ActionType, ActionEffect>>
+  eventModifier: number
+  highlights: string[]
 }
 
 export interface LogEntry {

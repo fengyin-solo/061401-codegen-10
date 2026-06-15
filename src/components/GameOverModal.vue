@@ -4,6 +4,8 @@ interface Props {
   finalTurn: number
   highScore: number
   isNewRecord: boolean
+  traitName: string
+  traitIcon: string
 }
 
 defineProps<Props>()
@@ -28,6 +30,11 @@ const emit = defineEmits<{
             <p class="text-gray-400 mb-6">你没能在荒野中生存下来...</p>
 
             <div class="bg-gray-800/50 rounded-2xl p-5 mb-6 space-y-3">
+              <div v-if="traitName" class="flex justify-between items-center">
+                <span class="text-gray-400">生存者特长</span>
+                <span class="text-lg font-bold text-emerald-400">{{ traitIcon }} {{ traitName }}</span>
+              </div>
+              <div v-if="traitName" class="border-t border-gray-700"></div>
               <div class="flex justify-between items-center">
                 <span class="text-gray-400">生存回合</span>
                 <span class="text-2xl font-bold text-white">{{ finalTurn }}</span>
